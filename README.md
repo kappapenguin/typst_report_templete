@@ -49,18 +49,38 @@ project/
 
 ## Usage
 
-main.typを編集して利用する
+main.typを編集して利用する。PDF の文字・記号マッピング（Unicode）を保証するため `--pdf-standard a-2u` を付けてコンパイルする。
 
 - コンパイル
 
 ```bash
-typst compile main.typ
+typst compile --pdf-standard a-2u main.typ
 ```
 
 - リアルタイムプレビュー
 
 ```bash
-typst watch main.typ
+typst watch --pdf-standard a-2u main.typ
+```
+
+### フォントのカスタマイズ
+
+デフォルトで欧文（ASCII 範囲）と日本語・記号のフォントを分けて設定している（本文: `Times New Roman` + `Yu Mincho`、見出し・表紙・図表: `Arial` + `Yu Gothic`）。`main.typ` 側から以下のように変更できる。
+
+```typst
+#cover(
+  title: "〇〇〇の実験",
+  latin_font: "Arial",
+  ja_font: "Yu Gothic",
+  // ...
+)
+
+#show: setup.with(
+  latin_serif: "Times New Roman",
+  ja_serif: "Yu Mincho",
+  latin_sans: "Arial",
+  ja_sans: "Yu Gothic",
+)
 ```
 
 ## Reset
