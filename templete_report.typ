@@ -1,49 +1,72 @@
-#import "./libs/format_report.typ": *
+#import "libs/format_report.typ": *
 
-// 表紙の出力
+// 表紙の出力（独立ページ形式）
 #cover(
   title: "〇〇〇の実験",
+  // subtitle: "副題を入れる場合はコメントを外す",
   experiment_date: "2026/12/31",
   group: "1A",
   author_id: "A12B345C",
   author: "山田太郎",
+  // coauthors: ("佐藤花子", "鈴木一郎"),
   submission_date: "2026/12/31",
 )
 
-#show: setup
-#counter(page).update(1)
+#show: setup.with(
+  heading_levels: 2,
+)
 
 = 実験の目的
-テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト
+本実験では、対象とする物理現象の特性を測定し、理論式から得られる予測値との比較を通じて、測定精度および現象の支配要因を理解することを目的とする。
 
-テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト
+また、実験条件を変化させた際の応答を定量的に整理し、工学的な観点から考察を行う。
 
 = 使用原理
+基礎方程式の一例を@eq-fundamental に示す。ここで、$F$ は荷重 [N]、$m$ は質量 [kg]、$a$ は加速度 [$upright(m\/s^2)$] である。
 
-@fig-test は実験装置@table-test は実験結果を示している@bib-text1。
+$ F = m a $ <eq-fundamental>
 
-#figure(
-  image("./assets/fig.png", height: 5cm),
-  caption: [実験の図],
-)<fig-test>
+@fig-setup は実験装置の構成を示している@bib-text1。測定手順およびデータ整理法については先行資料@bib-text2 に準拠した。
 
 #figure(
-  image("./assets/table.png", height: 5cm),
-  kind: table,
-  caption: [実験の表],
-)<table-test>
+  image("assets/fig.png", height: 5cm),
+  caption: [実験装置の概略図],
+)<fig-setup>
 
 = 実験装置
+実験に使用した主要な機器および測定範囲を箇条書きで整理する。
+
+- 供試体（形状・材質・主要寸法）
+- 測定器（分解能・精度・校正状況）
+- 記録装置およびデータ処理環境
 
 = 実験方法
+測定条件を段階的に変更し、各条件において定常状態を確認した後に所定回数の測定を実施した。得られた生データは平均値および標準偏差を算出し、整理した。
 
 #pagebreak()
 = 結果
+各条件における測定結果を@table-result に示す。
+
+#figure(
+  report_table(
+    columns: (auto, 1fr, 1fr, 1fr),
+    table.header([条件], [入力 $x$], [測定値 $y$], [相対誤差 [%]]),
+    [1], [10.0], [19.8], [-1.0],
+    [2], [20.0], [40.4], [+1.0],
+    [3], [30.0], [59.7], [-0.5],
+  ),
+  kind: table,
+  caption: [測定結果のまとめ],
+)<table-result>
 
 = 考察
+== 理論値との比較
+@eq-fundamental より求まる理論値と@table-result の実測値を比較すると、全条件において良好な一致が見られた。
+
+== 誤差要因の検討
+測定値に見られたわずかな差異は、測定器の読み取り誤差、環境温度の変動、および初期設定時のずれに起因するものと考えられる。
 
 #pagebreak()
 = 参考文献
-
-+ #bibitem[参考文献1]<bib-text1>
-+ #bibitem[参考文献2]<bib-text2>
++ #bibitem[著者名, 『実験テキスト名』, 発行所 (2026).]<bib-text1>
++ #bibitem[著者名, 『参考書籍・規格名』, 発行所 (2025).]<bib-text2>
